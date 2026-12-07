@@ -5,106 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>情緒咖啡音 | Mood Café Audio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #f0f6fc;
-      --bg-secondary: #ffffff;
-      --accent: #2563eb;
-      --accent-soft: #dbeafe;
-      --accent-text: #1d4ed8;
-      --wood-border: #e6dfd5;
-      --text-main: #2c2623;
-      --text-muted: #6e655f;
+      --bg-primary: #e5dfd6;
+      --bg-secondary: #f7f3ec;
+      --bg-inner: #efe9df;
+      --accent: #5c6f7e;
+      --accent-soft: #dce2e6;
+      --accent-text: #435360;
+      --wood-border: #c7b7a4;
+      --text-main: #2e241d;
+      --text-muted: #695a4e;
     }
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background-color: var(--bg-primary);
-      background-image: radial-gradient(rgba(44, 38, 35, 0.04) 1px, transparent 0);
-      background-size: 20px 20px;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(62, 45, 32, 0.025) 0px, rgba(62, 45, 32, 0.025) 1px, transparent 1px, transparent 18px),
+        radial-gradient(rgba(46, 36, 29, 0.05) 1px, transparent 0);
+      background-size: 18px 18px, 24px 24px;
       color: var(--text-main);
-      transition: background-color 0.5s ease, color 0.4s ease;
+      transition: background-color 0.6s ease, color 0.4s ease;
     }
-    .font-serif-title { font-family: 'Playfair Display', serif; }
+    .font-serif-jp { font-family: 'Noto Serif TC', serif; }
+    .font-serif-en { font-family: 'Cormorant Garamond', serif; }
     .cafe-card {
       background-color: var(--bg-secondary);
       border: 1px solid var(--wood-border);
-      box-shadow: 0 6px 24px -6px rgba(44, 38, 35, 0.06);
-      transition: all 0.35s ease;
+      box-shadow: 0 10px 30px -10px rgba(46, 36, 29, 0.12);
+      transition: all 0.4s ease;
     }
-    .theme-accent-bg { background-color: var(--accent); transition: background-color 0.4s ease; }
-    .theme-accent-soft { background-color: var(--accent-soft); transition: background-color 0.4s ease; }
-    .theme-accent-text { color: var(--accent-text); transition: color 0.4s ease; }
-    .theme-accent-border { border-color: var(--accent); transition: border-color 0.4s ease; }
-    .vinyl-spin { animation: spin 12s linear infinite; }
+    .theme-accent-bg { background-color: var(--accent); transition: background-color 0.45s ease; }
+    .theme-accent-soft { background-color: var(--accent-soft); transition: background-color 0.45s ease; }
+    .theme-accent-text { color: var(--accent-text); transition: color 0.45s ease; }
+    .vinyl-spin { animation: spin 16s linear infinite; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
     .note-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .note-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px -8px rgba(44, 38, 35, 0.12);
+      box-shadow: 0 10px 22px -10px rgba(46, 36, 29, 0.18);
     }
   </style>
 </head>
-<body class="min-h-screen antialiased">
+<body class="min-h-screen antialiased tracking-wide">
 
-  <!-- 咖啡廳木質吧台頂部導覽 -->
-  <header class="border-b border-[#e5ddd3] backdrop-blur-md sticky top-0 z-30 bg-[#fdfbf7]/85">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+  <!-- 深焙胡桃木吧台頂部導覽 -->
+  <header class="border-b border-[#8c735b]/40 backdrop-blur-md sticky top-0 z-30 bg-[#3a2d24] text-[#f5efe6] shadow-sm">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-2xl bg-[#3e322b] flex items-center justify-center text-[#fdfbf7] shadow-sm relative overflow-hidden shrink-0">
-          <div class="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center vinyl-spin">
+        <div class="w-11 h-11 rounded-2xl bg-[#261d17] border border-[#6e5846] flex items-center justify-center text-[#f5efe6] shadow-inner relative overflow-hidden shrink-0">
+          <div class="w-8 h-8 rounded-full border border-[#d6c7b4]/30 flex items-center justify-center vinyl-spin">
             <div class="w-2.5 h-2.5 rounded-full theme-accent-bg"></div>
           </div>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg font-bold tracking-wide text-[#2c2623]">情緒咖啡音</h1>
-            <span class="font-serif-title italic text-sm text-[#786c63] hidden sm:inline">Mood Café Audio</span>
+          <div class="flex items-baseline gap-2.5">
+            <h1 class="text-lg font-bold font-serif-jp tracking-widest text-[#f8f3eb]">情緒咖啡音</h1>
+            <span class="font-serif-en italic text-base text-[#cbbba8] hidden sm:inline">Mood Café Audio</span>
           </div>
-          <p class="text-xs text-[#6e655f]">挑一處符合此刻光影的座位，點播專屬你的 YouTube 旋律</p>
+          <p class="text-xs text-[#cbbba8] mt-0.5">在深焙木質的光影角落坐下，點播一首貼近此刻心情的旋律</p>
         </div>
       </div>
 
-      <div id="current-mood-badge" class="text-xs px-3.5 py-1.5 rounded-full border border-[#e5ddd3] bg-white font-medium text-[#2c2623] flex items-center gap-2 shadow-sm shrink-0">
+      <div id="current-mood-badge" class="text-xs px-3.5 py-1.5 rounded-full border border-[#6e5846] bg-[#2c221b] font-medium text-[#f5efe6] flex items-center gap-2 shrink-0">
         <span id="badge-dot" class="w-2.5 h-2.5 rounded-full theme-accent-bg"></span>
         <span id="badge-text">藍色 · 憂鬱沉思</span>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-10">
+  <main class="max-w-5xl mx-auto px-5 py-9 space-y-11">
 
-    <!-- 1. 店內光影與情緒座位選擇 -->
+    <!-- 1. 四種日系木質低飽和光影角落 -->
     <section class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span class="text-[11px] uppercase tracking-widest theme-accent-text font-bold">Mood Corner · 選擇今日心情光影</span>
-          <h2 class="text-2xl font-bold mt-1 text-[#2c2623]">今天想坐在哪一種顏色的角落？</h2>
+          <span class="text-[11px] uppercase tracking-[0.2em] theme-accent-text font-semibold">Mood Corner · 選擇今日心情光影</span>
+          <h2 class="text-2xl font-bold font-serif-jp mt-1 text-[#2e241d]">今天想坐在哪一種顏色的木桌角落？</h2>
         </div>
-        <p class="text-xs text-[#6e655f]">點選下方四種色調，隨即切換咖啡廳氛圍並直達專屬 YouTube 歌單</p>
+        <p class="text-xs text-[#695a4e]">點選下方四種低飽和色調，切換空間氛圍並聆聽對應歌單</p>
       </div>
 
       <div id="mood-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
     </section>
 
-    <!-- 2. 今日店內黑膠歌單（直接連線你提供的 16 個 YouTube 網址） -->
-    <section class="cafe-card rounded-3xl p-6 sm:p-7 space-y-6">
-      <div class="flex items-center justify-between border-b border-[#ebe4dc] pb-4">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase theme-accent-text">
+    <!-- 2. 今日店內黑膠歌單（16 首曲目、歌手與專屬 YouTube 連結一對一精準對應） -->
+    <section class="cafe-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-[#d8cbb9] pb-5">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase theme-accent-text">
             <span>TODAY'S VINYL MENU</span>
             <span>·</span>
             <span>今日專屬曲目單</span>
           </div>
-          <h3 id="playlist-title" class="text-xl font-bold text-[#2c2623]">藍色 · 憂鬱沉思</h3>
-          <p id="playlist-desc" class="text-xs text-[#6e655f]">雨後窗邊的靜謐淺藍，讓溫柔旋律陪你整理思緒</p>
+          <h3 id="playlist-title" class="text-xl font-bold font-serif-jp text-[#2e241d]">藍色 · 憂鬱沉思</h3>
+          <p id="playlist-desc" class="text-xs text-[#695a4e]">深焙木窗旁的靜謐霧藍，讓溫柔旋律陪你整理思緒</p>
         </div>
 
-        <div class="w-12 h-12 rounded-full bg-[#2c2623] p-1.5 shadow-md shrink-0 flex items-center justify-center">
+        <div class="w-12 h-12 rounded-full bg-[#2e241d] p-1.5 shadow-md shrink-0 flex items-center justify-center border border-[#6e5846]">
           <div class="w-full h-full rounded-full border border-white/20 flex items-center justify-center vinyl-spin">
-            <div class="w-3 h-3 rounded-full theme-accent-bg border-2 border-white"></div>
+            <div class="w-3 h-3 rounded-full theme-accent-bg border-2 border-[#f8f4ed]"></div>
           </div>
         </div>
       </div>
@@ -116,19 +119,17 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- 左側：填寫點歌單 -->
       <div class="lg:col-span-5 cafe-card rounded-3xl p-6 space-y-4">
-        <div class="border-b border-[#ebe4dc] pb-3.5">
-          <span class="text-[11px] uppercase tracking-widest theme-accent-text font-bold">Request Slip · 點歌單</span>
-          <h3 class="text-xl font-bold mt-0.5 text-[#2c2623] flex items-center gap-2">
-            <span>♫</span> 寫一張你的點歌便條
-          </h3>
-          <p class="text-xs text-[#6e655f] mt-1">把喜歡的歌貼上店內留言牆，讓每位推門進來的客人都看得到！</p>
+        <div class="border-b border-[#d8cbb9] pb-3.5">
+          <span class="text-[11px] uppercase tracking-[0.18em] theme-accent-text font-semibold">Request Slip · 點歌單</span>
+          <h3 class="text-xl font-bold font-serif-jp mt-1 text-[#2e241d]">寫一張你的點歌便條</h3>
+          <p class="text-xs text-[#695a4e] mt-1">把喜歡的歌貼上木牆留言板，讓每位推門進來的客人都看得到。</p>
         </div>
 
         <form id="share-form" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-[#3e322b] mb-1">對應心情顏色 *</label>
+            <label class="block text-xs font-medium text-[#3e3026] mb-1">對應心情顏色 *</label>
             <select id="input-mood" required
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#dfd7cd] text-sm text-[#2c2623] focus:outline-none focus:border-[#8c7a6b]">
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#efe9df] border border-[#cbbba8] text-sm text-[#2e241d] focus:outline-none focus:border-[#7c6550]">
               <option value="藍色（憂鬱沉思）">藍色（憂鬱沉思）</option>
               <option value="黃色（溫暖輕快）">黃色（溫暖輕快）</option>
               <option value="紫色（神祕迷幻）">紫色（神祕迷幻）</option>
@@ -137,46 +138,46 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#3e322b] mb-1">歌曲名稱與歌手 *</label>
+            <label class="block text-xs font-medium text-[#3e3026] mb-1">歌曲名稱與歌手 *</label>
             <input id="input-song" type="text" required placeholder="例如：Coldplay - Yellow"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#dfd7cd] text-sm text-[#2c2623] placeholder-[#a3988e] focus:outline-none focus:border-[#8c7a6b]" />
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#efe9df] border border-[#cbbba8] text-sm text-[#2e241d] placeholder-[#968677] focus:outline-none focus:border-[#7c6550]" />
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#3e322b] mb-1">YouTube 連結（選填）</label>
+            <label class="block text-xs font-medium text-[#3e3026] mb-1">YouTube 連結（選填）</label>
             <input id="input-url" type="url" placeholder="https://youtu.be/..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#dfd7cd] text-sm text-[#2c2623] placeholder-[#a3988e] focus:outline-none focus:border-[#8c7a6b]" />
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#efe9df] border border-[#cbbba8] text-sm text-[#2e241d] placeholder-[#968677] focus:outline-none focus:border-[#7c6550]" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-[#3e322b] mb-1">你的暱稱（選填）</label>
+              <label class="block text-xs font-medium text-[#3e3026] mb-1">你的暱稱（選填）</label>
               <input id="input-nickname" type="text" placeholder="靠窗客人"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#dfd7cd] text-sm text-[#2c2623] placeholder-[#a3988e] focus:outline-none focus:border-[#8c7a6b]" />
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#efe9df] border border-[#cbbba8] text-sm text-[#2e241d] placeholder-[#968677] focus:outline-none focus:border-[#7c6550]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#3e322b] mb-1">想說的一句話（選填）</label>
-              <input id="input-note" type="text" placeholder="適合午後微風..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#dfd7cd] text-sm text-[#2c2623] placeholder-[#a3988e] focus:outline-none focus:border-[#8c7a6b]" />
+              <label class="block text-xs font-medium text-[#3e3026] mb-1">想說的一句話（選填）</label>
+              <input id="input-note" type="text" placeholder="適合午後木桌..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#efe9df] border border-[#cbbba8] text-sm text-[#2e241d] placeholder-[#968677] focus:outline-none focus:border-[#7c6550]" />
             </div>
           </div>
 
           <button type="submit" id="share-submit-btn"
-            class="w-full py-3 rounded-xl theme-accent-bg text-white font-bold text-sm shadow-md hover:opacity-95 active:scale-[0.99] transition">
-            📌 貼上店內公開點歌牆
+            class="w-full py-3 rounded-xl theme-accent-bg text-[#f8f4ed] font-medium text-sm shadow-sm hover:opacity-90 active:scale-[0.99] transition">
+            貼上店內公開點歌牆
           </button>
         </form>
       </div>
 
       <!-- 右側：店內公開點歌牆 -->
       <div class="lg:col-span-7 cafe-card rounded-3xl p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ebe4dc] pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d8cbb9] pb-4">
           <div>
-            <span class="text-[11px] uppercase tracking-widest theme-accent-text font-bold">Café Note Board</span>
-            <h3 class="text-xl font-bold mt-0.5 text-[#2c2623]">店內公開點歌牆</h3>
+            <span class="text-[11px] uppercase tracking-[0.18em] theme-accent-text font-semibold">Café Note Board</span>
+            <h3 class="text-xl font-bold font-serif-jp mt-0.5 text-[#2e241d]">店內公開點歌牆</h3>
           </div>
-          <div id="sync-status" class="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <div id="sync-status" class="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-[#efe9df] text-[#5c4e43] border border-[#cbbba8]">
+            <span class="w-2 h-2 rounded-full bg-[#9c7a44] animate-pulse"></span>
             正在連線雲端點歌牆...
           </div>
         </div>
@@ -187,8 +188,8 @@
 
   </main>
 
-  <footer class="text-center text-xs text-[#786c63] py-8 border-t border-[#e5ddd3] mt-8">
-    Mood Café Audio · 情緒咖啡音互動音樂空間
+  <footer class="text-center text-xs text-[#695a4e] py-8 border-t border-[#cbbba8]/60 mt-8">
+    Mood Café Audio · 情緒咖啡音日系木質音樂空間
   </footer>
 
   <!-- Firebase SDK (跨裝置即時同步全站客人點歌牆) -->
@@ -211,14 +212,14 @@
         name: "藍色",
         emotion: "憂鬱沉思",
         selectLabel: "藍色（憂鬱沉思）",
-        dotColor: "#2563eb",
-        desc: "雨後窗邊的靜謐淺藍，讓溫柔旋律陪你整理思緒",
-        colors: { primary: "#f0f6fc", secondary: "#ffffff", accent: "#2563eb", soft: "#dbeafe", text: "#1d4ed8", border: "#d8e4f2" },
+        dotColor: "#5c6f7e",
+        desc: "深焙木窗旁的靜謐霧藍，讓溫柔旋律陪你整理思緒",
+        colors: { primary: "#e5dfd6", secondary: "#f7f3ec", accent: "#5c6f7e", soft: "#dce2e6", text: "#435360", border: "#c7b7a4" },
         songs: [
-          { title: "怎麼了 What's Wrong", artist: "Eric 周興哲", side: "SIDE A · 01", note: "在安靜的藍色午後裡，把說不出口的思念輕輕安放。", url: "https://youtu.be/Y2ge3KrdeWs?si=m-NxOholU38zeAmE" },
-          { title: "藍色情緒精選 02", artist: "YouTube 專屬歌單", side: "SIDE A · 02", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首藍色代表曲目。", url: "https://youtu.be/zmvFCphAsak?si=AWuD25UVcvvEh4A4" },
-          { title: "藍色情緒精選 03", artist: "YouTube 專屬歌單", side: "SIDE B · 03", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首藍色代表曲目。", url: "https://youtu.be/dEl0IsHurOw?si=TwK47N2Eh6_NYuu8" },
-          { title: "藍色情緒精選 04", artist: "YouTube 專屬歌單", side: "SIDE B · 04", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首藍色代表曲目。", url: "https://youtu.be/kom2EWFDQoo?si=qnt6wpWxfnH-6CIx" }
+          { title: "怎麼了 What's Wrong", artist: "Eric 周興哲", side: "SIDE A · 01", note: "在安靜的霧藍午後裡，把說不出口的思念輕輕安放。", url: "https://youtu.be/Y2ge3KrdeWs?si=m-NxOholU38zeAmE" },
+          { title: "藍色雨", artist: "溫嵐 Landy Wen", side: "SIDE A · 02", note: "像窗外綿密落下的藍色雨滴，陪你安靜走過低潮。", url: "https://youtu.be/zmvFCphAsak?si=YADBZzYVDP-nxYP0" },
+          { title: "控制狂 Control Freak", artist: "蘇打綠 sodagreen", side: "SIDE B · 03", note: "細膩而帶有節奏張力的編曲，釋放思緒裡的拉扯。", url: "https://youtu.be/dEl0IsHurOw?si=KtyUEQOr9cBjgwBk" },
+          { title: "藍眼睛", artist: "張韶涵、蘇打綠", side: "SIDE B · 04", note: "清亮與溫柔交織的聲線，如深海般靜靜包覆心事。", url: "https://youtu.be/kom2EWFDQoo?si=yjKAmjWV553Qkwqc" }
         ]
       },
       {
@@ -226,14 +227,14 @@
         name: "黃色",
         emotion: "溫暖輕快",
         selectLabel: "黃色（溫暖輕快）",
-        dotColor: "#d97706",
-        desc: "灑進木桌的暖陽鵝黃，帶著輕快、希望與讓人微笑的溫度",
-        colors: { primary: "#fdf8eb", secondary: "#ffffff", accent: "#d97706", soft: "#fef3c7", text: "#b45309", border: "#efe3c6" },
+        dotColor: "#a6823e",
+        desc: "灑進胡桃木桌的暖焦糖麥黃，帶著輕快、希望與柔和的溫度",
+        colors: { primary: "#eae2d3", secondary: "#faf6ee", accent: "#a6823e", soft: "#ebe1cc", text: "#7d5f27", border: "#cbb99f" },
         songs: [
-          { title: "Yellow", artist: "Coldplay", side: "SIDE A · 01", note: "為你閃耀的溫暖金黃色旋律，照亮每一個需要力量的時刻。", url: "https://youtu.be/yKNxeF4KMsY?si=L5cT5eYxEaCOi9UL" },
-          { title: "黃色情緒精選 02", artist: "YouTube 專屬歌單", side: "SIDE A · 02", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首黃色代表曲目。", url: "https://youtu.be/1_lap6dzSUc?si=ceDkzUDnRk8lvhwF" },
-          { title: "黃色情緒精選 03", artist: "YouTube 專屬歌單", side: "SIDE B · 03", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首黃色代表曲目。", url: "https://youtu.be/R55VGD7aYUI?si=mrnTFHwxTy6-4R_I" },
-          { title: "黃色情緒精選 04", artist: "YouTube 專屬歌單", side: "SIDE B · 04", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首黃色代表曲目。", url: "https://youtu.be/8uZGBbic0a4?si=gdkex6s9T9FsIyLu" }
+          { title: "Yellow", artist: "Coldplay", side: "SIDE A · 01", note: "為你閃耀的溫暖麥黃色旋律，照亮每一個需要力量的時刻。", url: "https://youtu.be/yKNxeF4KMsY?si=L5cT5eYxEaCOi9UL" },
+          { title: "YELLOW", artist: "神山 羊", side: "SIDE A · 02", note: "輕快律動中帶著獨特日系色彩，讓心情跟著節拍明朗起來。", url: "https://youtu.be/1_lap6dzSUc?si=WnGTgYgdLcoqiH0S" },
+          { title: "YELLOW", artist: "TREASURE", side: "SIDE B · 03", note: "充滿朝氣與陽光感的少年旋律，為午後注入滿滿暖意。", url: "https://youtu.be/R55VGD7aYUI?si=WQSuGARpM5sfVqdU" },
+          { title: "小城夏天", artist: "LBI利比", side: "SIDE B · 04", note: "像微風吹過暖黃色街角，清爽又治癒的夏日記憶。", url: "https://youtu.be/8uZGBbic0a4?si=xqZmH43-5VRvI2Gh" }
         ]
       },
       {
@@ -241,14 +242,14 @@
         name: "紫色",
         emotion: "神祕迷幻",
         selectLabel: "紫色（神祕迷幻）",
-        dotColor: "#7c3aed",
-        desc: "黃昏暮色的粉霧薰衣草紫，適合放空、發呆與浪漫幻想",
-        colors: { primary: "#f6f2fc", secondary: "#ffffff", accent: "#7c3aed", soft: "#ede9fe", text: "#6d28d9", border: "#e4dbf2" },
+        dotColor: "#756582",
+        desc: "黃昏木屋裡的粉霧藤紫，適合放空、發呆與浪漫幻想",
+        colors: { primary: "#e7e1e7", secondary: "#f8f4f8", accent: "#756582", soft: "#e2dce6", text: "#584a63", border: "#c8bcc9" },
         songs: [
           { title: "Red", artist: "Taylor Swift", side: "SIDE A · 01", note: "濃烈而難以忘懷的情感色彩，在交織的旋律中感受心跳律動。", url: "https://youtu.be/Zlot0i3Zykw?si=rmtqvyx88fr-BuQf" },
-          { title: "紫色情緒精選 02", artist: "YouTube 專屬歌單", side: "SIDE A · 02", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首紫色代表曲目。", url: "https://youtu.be/ujN9hFdntJY?si=ZEQclO00eVMIW-zc" },
-          { title: "紫色情緒精選 03", artist: "YouTube 專屬歌單", side: "SIDE B · 03", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首紫色代表曲目。", url: "https://youtu.be/9JBYtxP_s5Y?si=T87DkL5_xNb5dirx" },
-          { title: "紫色情緒精選 04", artist: "YouTube 專屬歌單", side: "SIDE B · 04", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首紫色代表曲目。", url: "https://youtu.be/TvnYmWpD_T8?si=KdPqQ5h4jMZtm6zR" }
+          { title: "紫色的夢", artist: "隨性 Random", side: "SIDE A · 02", note: "帶著微醺與夢幻氛圍的搖滾聲響，沉浸在無邊際的想像裡。", url: "https://youtu.be/9JBYtxP_s5Y?si=d7WNQwEmRa0lNVfN" },
+          { title: "紫色", artist: "葉蒨文 Sally Yeh", side: "SIDE B · 03", note: "優雅而神祕的經典女聲，在暮色紫光中緩緩訴說浪漫。", url: "https://youtu.be/ujN9hFdntJY?si=h47d2GV3iHihR4df" },
+          { title: "Purple Rain", artist: "Prince", side: "SIDE B · 04", note: "迷幻深邃的傳奇靈魂樂章，讓思緒在紫雨中自由漂浮。", url: "https://youtu.be/TvnYmWpD_T8?si=mIO0-nQSqPBDnjFV" }
         ]
       },
       {
@@ -256,14 +257,14 @@
         name: "紅色",
         emotion: "炙熱激昂",
         selectLabel: "紅色（炙熱激昂）",
-        dotColor: "#e11d48",
-        desc: "充滿朝氣的晨曦珊瑚紅，跟著鮮明節拍盡情釋放內心熱情",
-        colors: { primary: "#fdf2f4", secondary: "#ffffff", accent: "#e11d48", soft: "#ffe4e6", text: "#be123c", border: "#f2d8dd" },
+        dotColor: "#9c5952",
+        desc: "溫潤沉穩的赤陶磚紅，跟著鮮明節拍釋放內心熱情",
+        colors: { primary: "#eae0dc", secondary: "#faf5f3", accent: "#9c5952", soft: "#e8dad5", text: "#78403a", border: "#ccb8b1" },
         songs: [
           { title: "99 Red Balloons", artist: "NENA", side: "SIDE A · 01", note: "充滿爆發力與速度感的經典旋律，瞬間點燃全場氣氛。", url: "https://youtu.be/hiwgOWo7mDc?si=RtProKG2zLdzkZeH" },
-          { title: "紅色情緒精選 02", artist: "YouTube 專屬歌單", side: "SIDE A · 02", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首紅色代表曲目。", url: "https://youtu.be/NbSf07Zr3ow?si=ZR-_Ugt8OEKDTgDA" },
-          { title: "紅色情緒精選 03", artist: "YouTube 專屬歌單", side: "SIDE B · 03", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首紅色代表曲目。", url: "https://youtu.be/fKcxM0kWqWc?si=4Wh0p5nmSPD20Nx7" },
-          { title: "紅色情緒精選 04", artist: "YouTube 專屬歌單", side: "SIDE B · 04", note: "點擊下方按鈕，直接前往 YouTube 聆聽這首紅色代表曲目。", url: "https://youtu.be/TEVbbBa_NHg?si=BbMxYt-v7fXsr_8y" }
+          { title: "紅蜻蜓", artist: "小虎隊", side: "SIDE A · 02", note: "乘著風飛翔的熱血青春記憶，聽見純粹而熾熱的初心。", url: "https://youtu.be/_CY2VstQ_QE?si=mXsEgpNWbTz9o4yX" },
+          { title: "紅色高跟鞋", artist: "蔡健雅 Tanya Chua", side: "SIDE B · 03", note: "自信俐落的都會節奏，踩出專屬於自己的鮮明態度。", url: "https://youtu.be/fKcxM0kWqWc?si=g5r_NiEgKbfb6bNs" },
+          { title: "紅玫瑰", artist: "陳奕迅", side: "SIDE B · 04", note: "深沉濃烈的情感張力，在低迴嗓音中感受炙熱餘溫。", url: "https://youtu.be/TEVbbBa_NHg?si=1y0u1TlfCP3_87_1" }
         ]
       }
     ];
@@ -276,17 +277,17 @@
         const isSelected = m.id === currentMood.id;
         return `
           <button onclick="selectMood('${m.id}')"
-            style="${isSelected ? `border-color: ${m.dotColor}; box-shadow: 0 8px 20px -6px ${m.dotColor}45;` : ''}"
+            style="${isSelected ? `border-color: ${m.dotColor}; box-shadow: 0 8px 20px -8px ${m.dotColor}45;` : ''}"
             class="p-4 rounded-2xl text-left border transition-all flex flex-col justify-between min-h-[96px] ${
               isSelected
-                ? 'bg-white scale-[1.02]'
-                : 'border-[#e5ddd3] bg-white/70 hover:bg-white opacity-85 hover:opacity-100'
+                ? 'bg-[#f8f4ed] scale-[1.02]'
+                : 'border-[#cbbba8] bg-[#f8f4ed]/75 hover:bg-[#f8f4ed] opacity-85 hover:opacity-100'
             }">
             <div class="flex items-center justify-between w-full">
-              <span class="text-xl font-bold" style="color: ${m.dotColor}">${m.name}</span>
-              <span class="w-3.5 h-3.5 rounded-full shadow-sm" style="background-color: ${m.dotColor}"></span>
+              <span class="text-xl font-bold font-serif-jp" style="color: ${m.dotColor}">${m.name}</span>
+              <span class="w-3 h-3 rounded-full" style="background-color: ${m.dotColor}"></span>
             </div>
-            <div class="text-xs font-medium text-[#574d46] mt-3">${m.emotion}</div>
+            <div class="text-xs font-medium text-[#5c4e43] mt-3">${m.emotion}</div>
           </button>
         `;
       }).join("");
@@ -307,23 +308,24 @@
 
       const list = document.getElementById("song-list");
       list.innerHTML = currentMood.songs.map((s) => `
-        <div class="rounded-2xl p-5 bg-[#faf7f2] border border-[#e8e0d5] flex flex-col justify-between space-y-4 hover:border-[#cfc3b4] transition">
-          <div class="space-y-2.5">
+        <div class="rounded-2xl p-5 bg-[#efe9df] border border-[#d4c5b2] flex flex-col justify-between space-y-4 hover:border-[#b5a18a] transition">
+          <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-md theme-accent-soft theme-accent-text text-[11px] font-bold tracking-wider">${s.side}</span>
-              <span class="text-[11px] text-[#8c7a6b] font-mono">YouTube Direct</span>
+              <span class="px-2.5 py-0.5 rounded-md theme-accent-soft theme-accent-text text-[11px] font-semibold tracking-wider">${s.side}</span>
+              <span class="text-[11px] text-[#7d6c5d] font-serif-en italic">YouTube Link</span>
             </div>
-            <div>
-              <h4 class="text-lg font-bold text-[#2c2623]">${s.title}</h4>
-              <p class="text-xs font-semibold theme-accent-text mt-0.5">${s.artist}</p>
+            <div class="space-y-1 border-b border-[#dcd0c0] pb-2.5">
+              <div class="text-[11px] text-[#7d6c5d]">歌曲名稱</div>
+              <h4 class="text-base font-bold font-serif-jp text-[#2e241d]">${s.title}</h4>
+              <div class="text-xs font-medium theme-accent-text pt-0.5">歌手：${s.artist}</div>
             </div>
-            <p class="text-xs text-[#6e655f] leading-relaxed">${s.note}</p>
+            <p class="text-xs text-[#695a4e] leading-relaxed">${s.note}</p>
           </div>
 
           <a href="${s.url}" target="_blank" rel="noopener noreferrer"
-            class="w-full py-2.5 px-4 rounded-xl theme-accent-bg text-white text-xs font-bold shadow-sm hover:opacity-95 transition flex items-center justify-center gap-1.5">
+            class="w-full py-2.5 px-4 rounded-xl theme-accent-bg text-[#f8f4ed] text-xs font-medium shadow-sm hover:opacity-90 transition flex items-center justify-center gap-1.5">
             <span>前往 YouTube 聆聽</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
             </svg>
           </a>
@@ -345,15 +347,15 @@
     const wallEl = document.getElementById("shared-wall");
 
     const defaultCards = [
-      { nickname: "靠窗客人", mood: "黃色（溫暖輕快）", song: "Coldplay - Yellow", url: "https://youtu.be/yKNxeF4KMsY?si=L5cT5eYxEaCOi9UL", note: "陽光灑進來的時候聽這首剛剛好！" },
-      { nickname: "雨天旅人", mood: "藍色（憂鬱沉思）", song: "Eric 周興哲 - 怎麼了", url: "https://youtu.be/Y2ge3KrdeWs?si=m-NxOholU38zeAmE", note: "安靜待在角落時最喜歡的一首歌。" }
+      { nickname: "靠窗客人", mood: "黃色（溫暖輕快）", song: "Coldplay - Yellow", url: "https://youtu.be/yKNxeF4KMsY?si=L5cT5eYxEaCOi9UL", note: "陽光灑進胡桃木桌的時候聽這首剛剛好。" },
+      { nickname: "雨天旅人", mood: "藍色（憂鬱沉思）", song: "Eric 周興哲 - 怎麼了", url: "https://youtu.be/Y2ge3KrdeWs?si=m-NxOholU38zeAmE", note: "安靜待在木質角落時最喜歡的一首歌。" }
     ];
 
     const badgeStyleMap = {
-      "藍": { dot: "#2563eb", bg: "#eff6ff", text: "#1d4ed8", border: "#dbeafe" },
-      "黃": { dot: "#d97706", bg: "#fffbeb", text: "#b45309", border: "#fef3c7" },
-      "紫": { dot: "#7c3aed", bg: "#f5f3ff", text: "#6d28d9", border: "#ede9fe" },
-      "紅": { dot: "#e11d48", bg: "#fff1f2", text: "#be123c", border: "#ffe4e6" }
+      "藍": { dot: "#5c6f7e", bg: "#ebe7df", text: "#435360", border: "#c7b7a4" },
+      "黃": { dot: "#a6823e", bg: "#efe8da", text: "#7d5f27", border: "#cbb99f" },
+      "紫": { dot: "#756582", bg: "#ece6ec", text: "#584a63", border: "#c8bcc9" },
+      "紅": { dot: "#9c5952", bg: "#efe5e1", text: "#78403a", border: "#ccb8b1" }
     };
 
     function renderCards(items) {
@@ -362,20 +364,20 @@
         const badgeText = item.mood ? item.mood.slice(0, 2) : "藍色";
         const st = badgeStyleMap[badgeText.charAt(0)] || badgeStyleMap["藍"];
         const songLink = item.url
-          ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold hover:underline inline-flex items-center gap-1" style="color: ${st.text}">🎵 ${item.song} ↗</a>`
-          : `<div class="text-sm font-bold" style="color: ${st.text}">🎵 ${item.song}</div>`;
+          ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold font-serif-jp hover:underline inline-flex items-center gap-1" style="color: ${st.text}">♪ ${item.song} ↗</a>`
+          : `<div class="text-sm font-bold font-serif-jp" style="color: ${st.text}">♪ ${item.song}</div>`;
 
         return `
-          <div class="note-card p-4 rounded-2xl border space-y-2.5 shadow-sm" style="background-color: ${st.bg}; border-color: ${st.border}">
+          <div class="note-card p-4 rounded-2xl border space-y-2.5" style="background-color: ${st.bg}; border-color: ${st.border}">
             <div class="flex items-center justify-between text-xs">
-              <span class="px-2.5 py-0.5 rounded-full text-white font-bold text-[11px]" style="background-color: ${st.dot}">${badgeText}</span>
-              <span class="text-[#786c63] truncate max-w-[140px]">${item.mood || "藍色（憂鬱沉思）"}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[#f8f4ed] font-medium text-[11px]" style="background-color: ${st.dot}">${badgeText}</span>
+              <span class="text-[#695a4e] truncate max-w-[140px]">${item.mood || "藍色（憂鬱沉思）"}</span>
             </div>
             ${songLink}
-            <p class="text-xs text-[#3e322b] leading-relaxed">「${item.note || "把這首歌分享給此刻在這裡的你。"}」</p>
-            <div class="text-[11px] text-[#786c63] pt-1.5 border-t border-black/5 flex items-center justify-between">
+            <p class="text-xs text-[#3e3026] leading-relaxed">「${item.note || "把這首歌分享給此刻在這裡的你。"}」</p>
+            <div class="text-[11px] text-[#695a4e] pt-1.5 border-t border-[#2e241d]/10 flex items-center justify-between">
               <span>點歌人：${item.nickname || "匿名客人"}</span>
-              <span>📌</span>
+              <span class="font-serif-en italic">Note</span>
             </div>
           </div>
         `;
@@ -391,15 +393,15 @@
       const q = query(collection(db, "mood_cafe_four_colors_songs"), orderBy("createdAt", "desc"), limit(30));
 
       onSnapshot(q, (snapshot) => {
-        statusEl.className = "inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium";
-        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> 雲端即時同步中（全平台互通）`;
+        statusEl.className = "inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-[#e6ece5] text-[#3e5943] border border-[#bfd0c1]";
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#537859]"></span> 雲端即時同步中（全平台互通）`;
         const list = [];
         snapshot.forEach(doc => list.push(doc.data()));
         renderCards(list);
       }, (err) => {
         console.error("Firestore 讀取錯誤:", err);
-        statusEl.className = "inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium";
-        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> 本機預覽模式`;
+        statusEl.className = "inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-[#efe9df] text-[#5c4e43] border border-[#cbbba8]";
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#9c7a44]"></span> 本機預覽模式`;
       });
     } catch (e) {
       console.error("Firebase 初始化失敗:", e);
@@ -417,7 +419,7 @@
       if (!song) return;
 
       btn.disabled = true;
-      btn.textContent = "⏳ 正在貼上點歌牆...";
+      btn.textContent = "正在貼上點歌牆...";
 
       try {
         if (db) {
@@ -436,7 +438,7 @@
         alert("發布失敗，請確認網路連線後再試一次。");
       } finally {
         btn.disabled = false;
-        btn.textContent = "📌 貼上店內公開點歌牆";
+        btn.textContent = "貼上店內公開點歌牆";
       }
     });
   </script>
